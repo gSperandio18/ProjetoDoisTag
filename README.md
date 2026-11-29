@@ -27,7 +27,7 @@ Os dados estão em [artefatos/entradaProj2.26TAG.txt](artefatos/entradaProj2.26T
 | [BeneficiandoProjetos.ipynb](BeneficiandoProjetos.ipynb) | Versão **projeto-primeiro** (projetos propõem) — **proposta final** |
 | [BeneficiandoEstudantes.ipynb](BeneficiandoEstudantes.ipynb) | Versão **estudante-primeiro** (alunos propõem) — simulação de comparação |
 | `artefatos/*.gexf` | Grafos antes e depois dos caminhos aumentados, para abrir no [Gephi Lite](https://lite.gephi.org/) |
-| `artefatos/tabelas_prioridade_em_latex/*.tex` | Matrizes finais de emparelhamento em LaTeX |
+| `artefatos/tabelas_prioridade_em_latex/*.tex` | Matrizes finais de emparelhamento (`tabela_prioridade_*`) e índices de preferência por projeto (`indice_preferencia_*`) em LaTeX |
 | [docs/descricaoProjeto2Professor.pdf](docs/descricaoProjeto2Professor.pdf) | Enunciado |
 | [docs/dificuldadesEncontradasPeloCaminho.md](docs/dificuldadesEncontradasPeloCaminho.md) | Anotações sobre as decisões tomadas |
 
@@ -126,7 +126,7 @@ Todos exigem nota 5, e nenhum aluno com nota 5 os indicou. A única forma de pre
 
 **Com flexibilização (`FLEXIBILIZAR_NOTA = True`)**: quando não há mais caminho aumentado, o primeiro projeto vazio (por número) recebe, entre os alunos livres que o indicaram, o de **maior nota** (em empate, o de menor número), mesmo sem atingir a nota mínima.
 - 70 alunos alocados e nenhum projeto vazio.
-- 7 alunos com nota 4 alocados em projetos que exigem nota 5. Na matriz final eles aparecem como `ESN`, porque não estão na lista de elegíveis do projeto.
+- 7 alunos com nota 4 alocados em projetos que exigem nota 5. Na matriz final eles aparecem como "abaixo da nota mínima", porque não estão na lista de elegíveis do projeto.
 - 14 iterações (uma por projeto flexibilizado). Com só 10, ainda sobrariam 4 projetos vazios.
 - Cumpre a exigência 1, mas fere a nota mínima definida pelos professores.
 
@@ -161,9 +161,20 @@ Para cada aluno alocado, a matriz mostra:
 - a **classificação do aluno na lista do projeto** (ex.: "Top 2 de 9 alunos na lista P3");
 - a **classificação do projeto na lista do aluno** (ex.: "1ª escolha do aluno A33").
 
-Assim fica visível o ganho ou a perda de cada lado. Se a flexibilização estiver ligada, os alunos alocados por ela não estão na lista de elegíveis do projeto, e a classificação aparece como `ESN`. A matriz é exportada em LaTeX.
+Assim fica visível o ganho ou a perda de cada lado. Se a flexibilização estiver ligada, os alunos alocados por ela não estão na lista de elegíveis do projeto, e a classificação aparece como "abaixo da nota mínima". A matriz é exportada em LaTeX.
 
-### 4.7 Verificação de estabilidade e do máximo
+### 4.7 Índice de preferência por projeto
+
+Além da matriz por aluno, cada notebook calcula um índice **por projeto** (Parte 11), que resume o "ganho" ou a "perda" de cada lado:
+
+| Coluna | Significado |
+|---|---|
+| Escolha média dos alunos | em média, em que posição (1ª, 2ª ou 3ª) os alunos alocados colocaram o projeto. Quanto mais perto de 1, melhor para os alunos |
+| Classificação média na lista do projeto | em média, em que posição da lista do projeto (ordenada por nota) estão os alunos alocados. Quanto mais perto de 1, melhor para o projeto |
+
+A tabela também mostra vagas, nota mínima, candidatos elegíveis e alocados. Projetos vazios aparecem com "–", e alunos alocados pela flexibilização (se ligada) ficam fora da classificação média. O índice é exportado em LaTeX.
+
+### 4.8 Verificação de estabilidade e do máximo
 
 A última parte de cada notebook verifica o resultado:
 
@@ -182,6 +193,8 @@ Proposta final (`FLEXIBILIZAR_NOTA = False`, 10 iterações):
 | Projetos vazios no final | 7 | 7 |
 | Pares bloqueantes após Gale-Shapley | 0 | 0 |
 | Pares bloqueantes no final | 6 | 8 |
+| Alunos na 1ª / 2ª / 3ª escolha | 33 / 15 / 15 | 37 / 13 / 13 |
+| Escolha média dos alunos | 1,71 | 1,62 |
 
 Respeitando a nota mínima, o máximo teórico é **63 alunos**, e as duas versões o atingem. Os 7 projetos vazios são exatamente os que não têm nenhum candidato elegível.
 
